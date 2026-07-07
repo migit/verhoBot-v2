@@ -2,9 +2,9 @@
 
 **An open-source, ESP32-powered smart curtain robot.**
 
-VerhoBot is a compact, battery-powered curtain robot that transforms ordinary curtains into smart, automated window coverings without replacing the existing curtain rail or rod. It combines open hardware, modern embedded software, and 3D-printable mechanical components into a platform that anyone can build, modify, and improve.
+VerhoBot is a compact, battery powered curtain robot that transforms ordinary curtains into smart, automated window coverings without replacing the existing curtain rail or rod. It combines open hardware, modern embedded software, and 3D-printable mechanical components into a platform that anyone can build, modify, and improve.
 
-Unlike many DIY curtain projects that focus only on firmware or electronics, VerhoBot is designed as a complete robotics platform—including mechanical design, electronics, firmware, and documentation—all released as open source.
+Unlike many DIY curtain projects that focus only on firmware or electronics, VerhoBot is designed as a complete robotics platform including mechanical design, electronics, firmware, and documentation all released as open source.
 
 ---
 
