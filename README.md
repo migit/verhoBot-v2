@@ -1,140 +1,195 @@
-# VerhoBot-v2
+<div align="center">
 
-**An open-source, ESP32-powered smart curtain robot.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/aba6153e-b872-4d4a-9a58-02b24fb0d8ed">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/56020f1e-bfad-4f00-b733-0ede581f7c40">
+  <img width="100%" height="100%" alt="verho_banner" src="https://github.com/user-attachments/assets/3a6c4d62-edfc-40f7-b2f0-12bc582d1462">
+</picture>
 
-VerhoBot is a compact, battery powered curtain robot that transforms ordinary curtains into smart, automated window coverings without replacing the existing curtain rail or rod. It combines open hardware, modern embedded software, and 3D-printable mechanical components into a platform that anyone can build, modify, and improve.
+# VerhoBot **V2**
 
-Unlike many DIY curtain projects that focus only on firmware or electronics, VerhoBot is designed as a complete robotics platform including mechanical design, electronics, firmware, and documentation all released as open source.
+### Darkness when you sleep. Sunlight when you wake.
+*The second-generation open-source curtain robot — custom PCB, real position sensing, smart-home native.*
+
+[![Status](https://img.shields.io/badge/status-in%20design-b84a00)](#roadmap)
+[![Hardware](https://img.shields.io/badge/hardware-CERN--OHL-blue)](#license)
+[![Firmware](https://img.shields.io/badge/firmware-MIT-green)](#license)
+[![MCU](https://img.shields.io/badge/MCU-ESP32--C3-red)](#hardware)
+[![PlatformIO](https://img.shields.io/badge/built%20with-PlatformIO-orange)](#getting-started)
+[![OSHWA](https://img.shields.io/badge/V1-OSHWA%20FI000004-brightgreen)](https://certification.oshwa.org/fi000004.html)
+[![Made in Finland](https://img.shields.io/badge/made%20for-Finnish%20summer-003580)](#why-verhobot)
+
+[**V1 repo**](https://github.com/migit/verhoBot) · [**Web flasher**](https://myworks.gt.tc/verhobot) · [**Thingiverse**](https://www.thingiverse.com/thing:7370927) · [**Roadmap**](#roadmap) · [**Contribute**](#contributing)
+
+</div>
 
 ---
 
 ## Why VerhoBot?
 
-Most open-source curtain automation projects solve a single problem:
+In Finland the summer sun barely sets. Blackout curtains save your sleep, then
+keep the morning light out. **VerhoBot rides your existing curtain, closes it when
+you need dark, and opens it when it's time to wake up.** No rope, no pulley, no
+cloud, no subscription.
 
-* a motor controller
-* a Home Assistant integration
-* a 3D-printed mechanism
-* or a proof of concept
+V1 proved the idea: **72 stars, OSHWA-certified (FI000004), weeks of daily
+runtime on a 300 mAh cell.** V2 turns a great prototype into a *product-grade*
+open-hardware platform.
 
-VerhoBot aims to bring these ideas together into a polished, practical, and extensible platform.
+## What's new in V2
 
-The project is built around a few core principles:
+| | **V1** (stable, maintained) | **V2** (this repo) |
+|---|---|---|
+| Board | ESP32-C3 Super Mini + breakouts | **Single custom PCB**, integrated power, charging and motor driver |
+| Position | Time-based (`CURTAIN_TRAVEL_TIME`), drifts | **Sensed position** (endstops / encoder), self-calibrating |
+| Stall safety | None | **Motor current monitoring** with stall and obstacle detection |
+| Wi-Fi setup | AP + dashboard, no re-provisioning | **Captive portal**, re-provisionable any time |
+| Discovery | Find IP in router list | **`verhobot.local`** (mDNS) |
+| Smart home | Planned | **MQTT + Home Assistant auto-discovery** |
+| Wake logic | Fixed schedule | **Sunrise/sunset-aware** automation, smart alarm mode |
+| Power | Always-on status LED | **Power-gated** peripherals, no vampire LED |
+| Enclosure | Sized around the parts | **Designed around the PCB**, 80 × 40 mm footprint class |
 
-* **Open Source** - hardware, firmware, CAD, and documentation.
-* **Repairable** - designed to be assembled, serviced, and upgraded.
-* **Affordable** - built using readily available components.
-* **Privacy First** - operates locally without requiring cloud services.
-* **Hackable** - easy to customize for makers, students, and researchers.
+> V2 items are **design goals**, not shipped features. Status lives in the [roadmap](#roadmap).
 
----
+## Highlights
 
-# Features
+- **Sun-aware scheduling.** Open at sunrise, close at sunset, with offsets. Works offline from date and location.
+- **Knows where it is.** No more drift; calibrate once, trust forever.
+- **Won't fight your curtains.** Stall detection protects fabric, rail and motor.
+- **Home Assistant native.** MQTT discovery, plus a clean REST API for everything else.
+- **Weeks between charges.** Deep sleep first, awake only when it matters.
+- **USB-C** charging and a web-based flasher for updates (OTA after first flash).
+- **Fully open.** Schematic, PCB, firmware, CAD. No vendor lock-in. You own everything.
 
-* ESP32-C3 based controller
-* Battery-powered operation
-* USB-C charging
-* Wi-Fi connectivity
-* Responsive web interface
-* OTA firmware updates
-* Compact rail-mounted design
-* 3D-printable enclosure
-* Modular hardware architecture
-* Local-first operation
-* Open hardware and firmware
+## How it works
 
----
+```mermaid
+flowchart LR
+    RTC[Deep sleep<br/>RTC timer] -->|scheduled wake| W[Wake]
+    BTN[Wake button] -->|manual wake| W
+    W --> S[Read position + battery]
+    S --> M[Move curtain<br/>current-monitored]
+    M --> N[Wi-Fi + web server<br/>60 s window]
+    N -->|idle| RTC
+    N -.->|MQTT / REST| HA[(Home Assistant)]
+```
 
-# Vision
+Wake → move → report → sleep. The bot is awake for seconds a day, which is the
+whole reason a tiny cell can last.
 
-VerhoBot is more than a curtain robot.
+## Hardware
 
-The long-term goal is to become a **reference platform for open-source home robotics**, where developers can experiment with motion control, low-power embedded systems, IoT, automation, and smart-home integration.
+### PCB
 
-Future development includes:
+<img width="1573" height="865" alt="3D_PCB" src="https://github.com/user-attachments/assets/70e060f9-df0d-4cb0-bf45-b43713f6956a" />
 
-* Universal curtain rail compatibility
-* Automatic calibration
-* Stall and obstacle detection
-* Matter support
-* Home Assistant integration
-* Thread support
-* Mobile companion app
-* Low-power optimization
-* Predictive maintenance
-* Modular accessories and expansion modules
 
----
+### Architecture
 
-# Why Open Source?
+<img width="1774" height="887" alt="ESP32-C3 Robotic Power Architecture" src="https://github.com/user-attachments/assets/678a362a-48ca-4c57-b966-ec369059ed17" />
 
-Many commercial curtain robots are closed ecosystems with proprietary firmware and limited repairability.
 
-VerhoBot takes a different approach.
 
-Every part of the project—from firmware and PCB designs to CAD files and documentation—is intended to be openly available so the community can learn, modify, manufacture, and improve the platform together.
 
-Whether you are a hobbyist, student, researcher, or engineer, you are invited to build upon VerhoBot.
+| Block | V1 part | V2 direction |
+|---|---|---|
+| MCU | ESP32-C3 Super Mini | ESP32-C3 module placed directly on the PCB |
+| Motor | N20, 100 RPM, 6 V class | N20 100 RPM (kept, proven torque/speed balance) |
+| Driver | TB6612FNG | TB6612FNG, with a shunt for current sensing |
+| Charging | USB-C Li-ion charger | USB-C Li-ion charger, on-board |
+| Boost | MT3608 to ~5.5 V motor rail | MT3608-class boost, on-board |
+| Battery | 3.7 V 300 mAh | Chosen to fit the new enclosure |
+| Position | Time-based | Endstop / encoder (under evaluation) |
 
----
+### Mechanical
 
-# Roadmap
+- Rail-mounted, compatible with existing curtains
+- 3D-printable two-piece shell, designed **around the PCB**, not the other way round
+- STL / STEP in [`/mechanical`](mechanical/)
 
-## Generation 3 (Current)
+### Files
 
-* Stable ESP32 firmware
-* Battery management
-* USB-C charging
-* Web dashboard
-* OTA updates
-* Modular mechanical design
-* Open hardware release
+```
+hardware/      KiCad project, schematic PDF, Gerbers, BOM, pick-and-place
+firmware/      PlatformIO project (ESP32-C3)
+mechanical/    STL, STEP, print notes
+web/           Dashboard and Web Serial flasher sources
+docs/          Build guide, API, images, design notes
+```
 
-## Generation 4 (Next)
+## Getting started
 
-* Self-calibration
-* Universal rail adapters
-* Smart current sensing
-* Matter support
-* Multi-robot synchronization
-* Advanced power management
-* Vision-assisted automation
+> Firmware and hardware are under active development. These instructions describe the intended V2 flow.
 
-## Generation 5 (Future)
+```bash
+git clone https://github.com/migit/verhoBot-v2.git
+cd verhoBot-v2/firmware
+pio run -t upload        # first flash over USB-C
+pio device monitor
+```
 
-* AI-assisted automation
-* Camera-based curtain position detection
-* Predictive maintenance
-* Automatic room adaptation
-* Robotics SDK
-* Community hardware ecosystem
+**First boot**
 
----
+1. Join the `VerhoBot-Setup` Wi-Fi network (captive portal opens automatically).
+2. Enter your Wi-Fi credentials and schedule, then save.
+3. Open `http://verhobot.local`.
+4. Run the one-time calibration: fully open, then fully closed.
 
-# Contributing
+Prefer no toolchain? Use the [web flasher](https://myworks.gt.tc/verhobot).
 
-VerhoBot welcomes contributions of every kind:
+## Dashboard
 
-* Firmware
-* Electronics
-* Mechanical design
-* PCB improvements
-* Documentation
-* Testing
-* Translations
-* Smart-home integrations
-* Feature ideas
+A technical-drawing aesthetic: paper-white, burnt orange, monospace. Live position,
+battery, next scheduled action, manual control, calibration and OTA.
 
-Whether you are fixing a typo or designing an entirely new module, every contribution helps make open-source home robotics more accessible.
+<!-- Add a screenshot or GIF: docs/images/dashboard.png -->
 
----
+## Integrations
 
-# License
+| Interface | Status |
+|---|---|
+| Web dashboard | ✅ carried over from V1, redesigned |
+| REST API | 🛠 planned |
+| MQTT + Home Assistant discovery | 🛠 planned |
+| Matter (Wi-Fi) | 🔬 exploring |
 
-VerhoBot is released as open-source software and open hardware. See the LICENSE files in each repository for details.
+## Roadmap
 
----
+- [x] V1 stable, OSHWA certified, maintained separately
+- [ ] **Phase 1, Hardware:** schematic review, custom PCB, enclosure fit
+- [ ] **Phase 2, Firmware core:** state machine, sensed position, stall detection
+- [ ] **Phase 3, Connectivity:** captive-portal provisioning, mDNS, OTA
+- [ ] **Phase 4, Smart home:** MQTT, Home Assistant discovery, sunrise/sunset logic
+- [ ] **Phase 5, Release:** build guide, BOM, OSHWA certification for V2
 
-**Open hardware. Open software. Open innovation.**
+Later: ambient-light-triggered opening, multi-bot groups, solar trickle charging.
 
-Letus build the future of smart home robotics together.
+## Design principles
+
+Open-source first · Repairable · Affordable parts · Low power · Easy to build ·
+Easy to modify · **No vendor lock-in**
+
+## Contributing
+
+Schematic and PCB review is the most valuable help right now. Open an issue,
+comment on a draft, or send a PR. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Acknowledgements
+
+- PCB fabrication and assembly support: **PCBWay**
+- The makers who starred, forked and tested V1
+
+## License
+
+- **Hardware:** CERN-OHL-P
+- **Firmware and software:** MIT
+- **Docs and media:** CC BY 4.0
+
+V1 is OSHWA-certified under UID **FI000004**.
+
+<div align="center">
+
+**VerhoBot** · *Built for the Finnish summer. Makers for makers.*
+
+</div>
