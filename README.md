@@ -1,195 +1,287 @@
-<div align="center">
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/aba6153e-b872-4d4a-9a58-02b24fb0d8ed">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/56020f1e-bfad-4f00-b733-0ede581f7c40">
   <img width="100%" height="100%" alt="verho_banner" src="https://github.com/user-attachments/assets/3a6c4d62-edfc-40f7-b2f0-12bc582d1462">
 </picture>
 
-# VerhoBot **V2**
+<div align="center">
 
-### Darkness when you sleep. Sunlight when you wake.
-*The second-generation open-source curtain robot — custom PCB, real position sensing, smart-home native.*
+### VERHOBOT **V2**
+**The open curtain robot, rebuilt by a maker, for makers.**
 
-[![Status](https://img.shields.io/badge/status-in%20design-b84a00)](#roadmap)
-[![Hardware](https://img.shields.io/badge/hardware-CERN--OHL-blue)](#license)
-[![Firmware](https://img.shields.io/badge/firmware-MIT-green)](#license)
-[![MCU](https://img.shields.io/badge/MCU-ESP32--C3-red)](#hardware)
-[![PlatformIO](https://img.shields.io/badge/built%20with-PlatformIO-orange)](#getting-started)
-[![OSHWA](https://img.shields.io/badge/V1-OSHWA%20FI000004-brightgreen)](https://certification.oshwa.org/fi000004.html)
-[![Made in Finland](https://img.shields.io/badge/made%20for-Finnish%20summer-003580)](#why-verhobot)
+[![STATUS](https://img.shields.io/badge/STATUS-IN%20DESIGN-c8ff2e?style=flat-square&labelColor=101315)](#04--roadmap)
+[![MCU](https://img.shields.io/badge/MCU-ESP32--C3-c8ff2e?style=flat-square&labelColor=101315)](#03--build-it)
+[![FLASH](https://img.shields.io/badge/FLASH-IN%20BROWSER-c8ff2e?style=flat-square&labelColor=101315)](#02--flash-it)
+[![HARDWARE](https://img.shields.io/badge/HARDWARE-OPEN-c8ff2e?style=flat-square&labelColor=101315)](#08--license)
+[![V1](https://img.shields.io/badge/V1-OSHWA%20FI000004-e8ecee?style=flat-square&labelColor=101315)](https://certification.oshwa.org/fi000004.html)
+[![MADE IN](https://img.shields.io/badge/MADE%20IN-FINLAND-e8ecee?style=flat-square&labelColor=101315)](#why-i-built-it)
 
-[**V1 repo**](https://github.com/migit/verhoBot) · [**Web flasher**](https://myworks.gt.tc/verhobot) · [**Thingiverse**](https://www.thingiverse.com/thing:7370927) · [**Roadmap**](#roadmap) · [**Contribute**](#contributing)
+**[▶ FLASHER](https://migit.github.io/verhoBot-v2/flasher/)** · **[V1 REPO](https://github.com/migit/verhoBot)** · **[THINGIVERSE](https://www.thingiverse.com/thing:7370927)** · **[BUILD IT](#03--build-it)** · **[JOIN IN](#06--join-the-makers)**
 
 </div>
 
 ---
 
-## Why VerhoBot?
+## WHY I BUILT IT
 
-In Finland the summer sun barely sets. Blackout curtains save your sleep, then
-keep the morning light out. **VerhoBot rides your existing curtain, closes it when
-you need dark, and opens it when it's time to wake up.** No rope, no pulley, no
+Finnish summer nights barely get dark. Blackout curtains fix your sleep, then
+block the sunrise that should wake you.
+
+So I built a little robot that rides your existing curtain rail, closes it when
+you need dark and opens it when it's time to wake up. No rope, no pulley, no
 cloud, no subscription.
 
-V1 proved the idea: **72 stars, OSHWA-certified (FI000004), weeks of daily
-runtime on a 300 mAh cell.** V2 turns a great prototype into a *product-grade*
-open-hardware platform.
+V1 got **72 stars, an OSHWA certification (FI000004)** and weeks of runtime on a
+300 mAh cell, and a lot of you built it, forked it and told me what broke. The comments on
+the V1 build video are the foundation of V2: stepper ideas, antenna warnings,
+docking, even a steam locomotive. [Here's what you asked and what V2 does about it](#05--you-asked-v2-answers).
+**V2 is built in the open with you.**
 
-## What's new in V2
+> [!NOTE]
+> V1 stays stable and maintained in [its own repo](https://github.com/migit/verhoBot).
+> V2 is a new generation and doesn't change what V1 promised.
 
-| | **V1** (stable, maintained) | **V2** (this repo) |
+**Who this is for:** first-time ESP32 builders, tinkerers who want a useful
+project, PCB and firmware folks who like a real constraint (a coin of battery,
+a quiet motor, a curtain that must not jam), and anyone tired of closed smart-home gear.
+
+---
+
+## 01 · WHAT'S NEW
+
+| | V1 | **V2** |
 |---|---|---|
-| Board | ESP32-C3 Super Mini + breakouts | **Single custom PCB**, integrated power, charging and motor driver |
-| Position | Time-based (`CURTAIN_TRAVEL_TIME`), drifts | **Sensed position** (endstops / encoder), self-calibrating |
-| Stall safety | None | **Motor current monitoring** with stall and obstacle detection |
-| Wi-Fi setup | AP + dashboard, no re-provisioning | **Captive portal**, re-provisionable any time |
-| Discovery | Find IP in router list | **`verhobot.local`** (mDNS) |
-| Smart home | Planned | **MQTT + Home Assistant auto-discovery** |
-| Wake logic | Fixed schedule | **Sunrise/sunset-aware** automation, smart alarm mode |
-| Power | Always-on status LED | **Power-gated** peripherals, no vampire LED |
-| Enclosure | Sized around the parts | **Designed around the PCB**, 80 × 40 mm footprint class |
+| **Board** | ESP32-C3 Super Mini + breakouts | **One custom PCB**: power, charging, driver on board |
+| **Position** | Time based, drifts | **Sensed**, self-calibrating |
+| **Safety** | None | **Stall and obstacle detection** via motor current |
+| **Wi-Fi setup** | AP + dashboard | **Captive portal**, re-provisionable any time |
+| **Discovery** | Find the IP in your router | **`verhobot.local`** (mDNS) |
+| **Smart home** | Planned | **MQTT + Home Assistant discovery** |
+| **Schedule** | Fixed times | **Sunrise and sunset aware** |
+| **Power** | Always-on status LED | **Power-gated** parts, no vampire LED |
+| **Enclosure** | Sized around parts | **Designed around the PCB** |
+| **Flashing** | Web flasher | **V2 web flasher** with firmware list and live console |
 
-> V2 items are **design goals**, not shipped features. Status lives in the [roadmap](#roadmap).
+> [!IMPORTANT]
+> V2 items are **design goals**, not shipped features. Real status is in the [roadmap](#04--roadmap).
 
-## Highlights
-
-- **Sun-aware scheduling.** Open at sunrise, close at sunset, with offsets. Works offline from date and location.
-- **Knows where it is.** No more drift; calibrate once, trust forever.
-- **Won't fight your curtains.** Stall detection protects fabric, rail and motor.
-- **Home Assistant native.** MQTT discovery, plus a clean REST API for everything else.
-- **Weeks between charges.** Deep sleep first, awake only when it matters.
-- **USB-C** charging and a web-based flasher for updates (OTA after first flash).
-- **Fully open.** Schematic, PCB, firmware, CAD. No vendor lock-in. You own everything.
-
-## How it works
+### How it works
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#0a0c0d','primaryColor':'#101315','primaryBorderColor':'#c8ff2e','primaryTextColor':'#e8ecee','lineColor':'#c8ff2e','secondaryColor':'#101315','tertiaryColor':'#0a0c0d','fontFamily':'monospace'}}}%%
 flowchart LR
-    RTC[Deep sleep<br/>RTC timer] -->|scheduled wake| W[Wake]
-    BTN[Wake button] -->|manual wake| W
-    W --> S[Read position + battery]
-    S --> M[Move curtain<br/>current-monitored]
-    M --> N[Wi-Fi + web server<br/>60 s window]
+    RTC["DEEP SLEEP<br/>RTC timer"] -->|scheduled wake| W["WAKE"]
+    BTN["WAKE BUTTON"] -->|manual wake| W
+    W --> S["READ<br/>position + battery"]
+    S --> M["MOVE<br/>current monitored"]
+    M --> N["WI-FI + WEB<br/>60 s window"]
     N -->|idle| RTC
-    N -.->|MQTT / REST| HA[(Home Assistant)]
+    N -.->|MQTT / REST| HA[("HOME ASSISTANT")]
 ```
 
-Wake → move → report → sleep. The bot is awake for seconds a day, which is the
-whole reason a tiny cell can last.
+Wake, move, report, sleep. It's awake for seconds a day, which is why a tiny cell lasts.
 
-## Hardware
+**How does it wake from deep sleep?** (asked in the V1 comments)
 
-### PCB
+- **Scheduled wake:** the RTC timer wakes the ESP32-C3 at the next open or close time.
+- **Button wake:** a push button on a dedicated wake GPIO. V1.2.1 moved it to GPIO1 because the C3 can't wake from deep sleep on the BOOT button.
+- **Awake window:** after moving it serves the dashboard for 60 s, then sleeps again.
 
-<img width="1573" height="865" alt="3D_PCB" src="https://github.com/user-attachments/assets/70e060f9-df0d-4cb0-bf45-b43713f6956a" />
+---
 
+## 02 · FLASH IT
 
-### Architecture
+No drivers, no IDE. Plug in over USB-C, pick a build, flash from the browser.
 
-<img width="1774" height="887" alt="ESP32-C3 Robotic Power Architecture" src="https://github.com/user-attachments/assets/678a362a-48ca-4c57-b966-ec369059ed17" />
-
-
-
-
-| Block | V1 part | V2 direction |
-|---|---|---|
-| MCU | ESP32-C3 Super Mini | ESP32-C3 module placed directly on the PCB |
-| Motor | N20, 100 RPM, 6 V class | N20 100 RPM (kept, proven torque/speed balance) |
-| Driver | TB6612FNG | TB6612FNG, with a shunt for current sensing |
-| Charging | USB-C Li-ion charger | USB-C Li-ion charger, on-board |
-| Boost | MT3608 to ~5.5 V motor rail | MT3608-class boost, on-board |
-| Battery | 3.7 V 300 mAh | Chosen to fit the new enclosure |
-| Position | Time-based | Endstop / encoder (under evaluation) |
-
-### Mechanical
-
-- Rail-mounted, compatible with existing curtains
-- 3D-printable two-piece shell, designed **around the PCB**, not the other way round
-- STL / STEP in [`/mechanical`](mechanical/)
-
-### Files
+**[▶ Open the V2 flasher](https://migit.github.io/verhoBot-v2/flasher/)**
 
 ```
-hardware/      KiCad project, schematic PDF, Gerbers, BOM, pick-and-place
-firmware/      PlatformIO project (ESP32-C3)
-mechanical/    STL, STEP, print notes
-web/           Dashboard and Web Serial flasher sources
-docs/          Build guide, API, images, design notes
+01 PLUG IN  →  02 PICK BUILD  →  03 FLASH
+PORT → SYNC → ERASE → WRITE → RESET
 ```
 
-## Getting started
+| Need | Detail |
+|---|---|
+| Browser | Chrome or Edge on desktop (Web Serial), over HTTPS |
+| Cable | USB-C **data** cable (charge-only cables won't show a port) |
+| No port? | Hold **BOOT** on the Super Mini while plugging in |
+| Address | `0x0` merged image (default) or `0x10000` app only |
+| Baud | 115200 |
 
-> Firmware and hardware are under active development. These instructions describe the intended V2 flow.
+<details>
+<summary><b>Maintainers: publishing firmware to the flasher</b></summary>
+
+Put builds in `web/flasher/bin/`. The flasher looks for them in this order:
+`list.php`, then `manifest.json` (newest first), then a directory listing, then a single `firmware.bin`.
+
+GitHub Pages can't run PHP or list folders, so use a manifest:
+
+```json
+["verhobot-v2-0.1.0.bin", "verhobot-v2-0.0.9.bin"]
+```
+
+Add `web/flasher/img/verhobot-v2.webp` (or `.png` / `.jpg`) for the unit photo.
+</details>
+
+**Prefer the toolchain?**
 
 ```bash
 git clone https://github.com/migit/verhoBot-v2.git
 cd verhoBot-v2/firmware
-pio run -t upload        # first flash over USB-C
+pio run -t upload
 pio device monitor
 ```
 
-**First boot**
+**First boot:** join the `VerhoBot-Setup` network (the captive portal opens), enter
+your Wi-Fi and schedule, then open `http://verhobot.local` and run calibration
+once, fully open then fully closed.
 
-1. Join the `VerhoBot-Setup` Wi-Fi network (captive portal opens automatically).
-2. Enter your Wi-Fi credentials and schedule, then save.
-3. Open `http://verhobot.local`.
-4. Run the one-time calibration: fully open, then fully closed.
+---
 
-Prefer no toolchain? Use the [web flasher](https://myworks.gt.tc/verhobot).
+## 03 · BUILD IT
 
-## Dashboard
+### Parts
 
-A technical-drawing aesthetic: paper-white, burnt orange, monospace. Live position,
-battery, next scheduled action, manual control, calibration and OTA.
+| Block | V1 | V2 direction |
+|---|---|---|
+| MCU | ESP32-C3 Super Mini | ESP32-C3 module on the PCB with a proper antenna keepout; C6 under evaluation |
+| Motor | N20 100 RPM, 6 V class | N20 with feedback, or a small stepper (under evaluation) |
+| Driver | TB6612FNG | TB6612FNG plus a shunt for current sensing |
+| Charging | USB-C Li-ion charger | On board |
+| Boost | MT3608 motor rail | On board |
+| Battery | 3.7 V 300 mAh | Sized to the new enclosure |
+| Position | Time based | Pulse counting (stepper steps or encoder/Hall), plus endstops |
 
-<!-- Add a screenshot or GIF: docs/images/dashboard.png -->
+```
+USB-C ─► Li-ion charger ─► 3.7 V cell ─┬─► 3V3 ─► ESP32-C3 ─┬─► Motor driver ─► N20 gear motor
+                                        │                     ├─► Position sensing
+                                        └─► Boost rail ──────►├─► Current sense
+                                                              └─► Battery ADC, wake button
+```
 
-## Integrations
+### Repo map
+
+```
+hardware/     KiCad project, schematic PDF, Gerbers, BOM
+firmware/     PlatformIO project (ESP32-C3)
+mechanical/   STL, STEP, print notes
+web/          flasher/ and dashboard sources
+docs/         build guide, API, images
+```
+
+### Print it
+
+Rail mounted, fits existing curtains, shell designed around the PCB. Files go in
+[`mechanical/`](mechanical/) with print profile and tolerance notes; V1 models are on [Thingiverse](https://www.thingiverse.com/thing:7370927).
+
+### Dashboard and integrations
+
+The dashboard shares the flasher's look: dark panels, acid-lime accent,
+segmented meters, monospace readouts, light mode via system setting.
 
 | Interface | Status |
 |---|---|
-| Web dashboard | ✅ carried over from V1, redesigned |
-| REST API | 🛠 planned |
-| MQTT + Home Assistant discovery | 🛠 planned |
-| Matter (Wi-Fi) | 🔬 exploring |
+| Web dashboard | carried over from V1, restyled |
+| V2 web flasher | done |
+| REST API | planned |
+| MQTT + Home Assistant discovery | planned |
+| ESPHome compatible firmware path | exploring |
+| Matter over Wi-Fi | exploring |
 
-## Roadmap
+<!-- docs/images/dashboard.png -->
 
-- [x] V1 stable, OSHWA certified, maintained separately
-- [ ] **Phase 1, Hardware:** schematic review, custom PCB, enclosure fit
-- [ ] **Phase 2, Firmware core:** state machine, sensed position, stall detection
-- [ ] **Phase 3, Connectivity:** captive-portal provisioning, mDNS, OTA
-- [ ] **Phase 4, Smart home:** MQTT, Home Assistant discovery, sunrise/sunset logic
-- [ ] **Phase 5, Release:** build guide, BOM, OSHWA certification for V2
+---
 
-Later: ambient-light-triggered opening, multi-bot groups, solar trickle charging.
+## 04 · ROADMAP
 
-## Design principles
+```
+PHASE 1  HARDWARE      ░░░░░░░░░░  schematic review, PCB, enclosure fit
+PHASE 2  FIRMWARE      ░░░░░░░░░░  state machine, pulse-counted position, stall detection
+PHASE 3  CONNECTIVITY  ██░░░░░░░░  flasher done · captive portal, mDNS, OTA
+PHASE 4  SMART HOME    ░░░░░░░░░░  MQTT, HA discovery, ESPHome path, sun-aware logic
+PHASE 5  RELEASE       ░░░░░░░░░░  build guide, BOM, OSHWA for V2
+```
 
-Open-source first · Repairable · Affordable parts · Low power · Easy to build ·
-Easy to modify · **No vendor lock-in**
+Later: ambient-light opening, multi-bot groups, solar trickle charge, charging dock, shell skins, anchor-and-cord adapter.
 
-## Contributing
+---
 
-Schematic and PCB review is the most valuable help right now. Open an issue,
-comment on a draft, or send a PR. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+## 05 · YOU ASKED, V2 ANSWERS
 
-## Acknowledgements
+These are real comments from the V1 build video. Thank you. Several of them
+changed the V2 plan.
 
-- PCB fabrication and assembly support: **PCBWay**
-- The makers who starred, forked and tested V1
+| You said | What V2 does | Status |
+|---|---|---|
+| Use a small **stepper** and count pulses instead of timing the travel (came up twice) | Real position from pulses. Stepper vs N20 with encoder or Hall is being compared on noise, torque and battery cost | EVALUATING |
+| A variant that **recharges at a docked position**, since cable charging is a chore | Rail-end dock with charge contacts. Cable-only stays the cheap default | EXPLORING |
+| **How does it wake from deep sleep?** | Documented [above](#how-it-works): RTC timer plus a button on a real wake pin | DOCUMENTED |
+| **Two wheels**, one each side of the rail, **spring-pressed** | Spring-preloaded dual-wheel drive for grip | EXPLORING |
+| **C3 Super Mini clones have awful Wi-Fi antennas**; the C6 has Zigbee and is steadier | Own PCB with a proper antenna keepout. C6 for Zigbee/Thread is under evaluation | EVALUATING |
+| **ESPHome + Home Assistant** would be nice | An ESPHome-compatible path next to native MQTT discovery | EXPLORING |
+| **Fix the bot at the wall end** and run a cord around a pulley | Optional anchor-and-cord adapter for rails that won't grip | ADAPTER IDEA |
+| **V2 should look like a steam locomotive** (it pulls the curtain like a train) | Swappable shell skins. A locomotive shell is officially invited | OPEN CHALLENGE |
+| **Calibrate your 3D printer** | Fair. Print profile, tolerances and a test piece go in `mechanical/` | PLANNED |
+| **Hate the music** | Noted. The next video lets the quiet motor do the talking | NOTED |
 
-## License
+Got an idea that isn't here? [Open a Discussion](https://github.com/migit/verhoBot-v2/discussions).
 
-- **Hardware:** CERN-OHL-P
-- **Firmware and software:** MIT
-- **Docs and media:** CC BY 4.0
+---
 
-V1 is OSHWA-certified under UID **FI000004**.
+## 06 · JOIN THE MAKERS
+
+V2 gets better when people poke at it. Here's where you can help, whatever your skill level.
+
+**Help wanted**
+- **PCB review.** Read the schematic draft before anything gets manufactured.
+- **Current sensing.** Shunt value, filtering and stall thresholds for N20 motors.
+- **Position sensing.** Stepper pulses, Hall, or encoder: what has worked for you?
+- **Wi-Fi range.** Antenna layout tips, C3 vs C6 results from your own boards.
+- **Shell skins.** Locomotive, spaceship, whatever you like. Fit the PCB and share the STL.
+- **Home Assistant.** MQTT discovery and a custom card.
+- **Docs and translations.** A clear build guide is worth as much as firmware.
+- **Test on your curtains.** Heavy, light, rod, rail: report what happens.
+
+**Share your build.** Open a Discussion or tag your post `#verhobot`. Photos of
+mounts, odd curtains and failures all help the next person.
+
+**How to contribute**
+1. Open an issue before big changes.
+2. Keep PRs small and describe how you tested.
+3. For hardware changes, include a schematic snippet or a photo.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Questions are welcome; nobody gets mocked for first-project mistakes.
+
+**Find me**
+[GitHub](https://github.com/migit) · [Hackster](https://www.hackster.io/mikroller) · [Ko-fi](https://ko-fi.com/mikemakesstuff)
+
+If V2 saves you a sleepless summer, a star or a Ko-fi coffee helps me keep building in the open.
+
+Thanks to **PCBWay** for fabrication support and to everyone who starred, forked and tested V1.
+
+---
+
+
+
+**Principles:** open source first, repairable, affordable parts, low power, easy to
+build, easy to modify, no vendor lock-in.
+
+---
+
+## 07 · LICENSE
+
+| | |
+|---|---|
+| Hardware | CERN-OHL-P (or your chosen OSHWA compatible license) |
+| Firmware and software | MIT |
+| Docs and media | CC BY 4.0 |
+
+V1 is OSHWA certified under UID **FI000004**.
 
 <div align="center">
 
-**VerhoBot** · *Built for the Finnish summer. Makers for makers.*
+<br>
+
+**VERHOBOT V2** · *Built for the Finnish summer. Makers for makers.*
 
 </div>
