@@ -273,9 +273,9 @@ build, easy to modify, no vendor lock-in.
 
 | | |
 |---|---|
-| Hardware | CERN-OHL-P (or your chosen OSHWA compatible license) |
+| Hardware | CERN-OHL-W v2    |
 | Firmware and software | MIT |
-| Docs and media | CC BY 4.0 |
+| Docs and media | CC BY 4.0  |
 
 V1 is OSHWA certified under UID **FI000004**.
 
