@@ -136,12 +136,11 @@ The PCBWay manufacturing package includes:
 
 | File | Description |
 |---|---|
-| `verhobot_pcbway_gerbers.zip` | Gerber manufacturing layers and Excellon drill files |
-| `verhobot_bom_pcbway.xlsx` | Bill of Materials |
+| `verhobot_fabrication_gerbers.zip` | Gerber manufacturing layers and Excellon drill files |
+| `verhobot_BOM.xlsx` | Bill of Materials |
 | `verhobot_pick_and_place.csv` | SMD component centroid/placement data |
-| `verhobot_assembly_drawing_top.pdf` | Top-side assembly drawing |
 | `verhobot_assembly_orientation_top.png` | Assembly orientation reference |
-| `PCBWAY_ORDER_NOTES.txt` | Manufacturing and assembly instructions |
+
 
 These files document revision 0.3.
 
