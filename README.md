@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f3533cd3-7dab-492e-b858-5bce818d5a92">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/506276c9-9744-458f-b9a0-0a8f9c3cec5b">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8a6f54c3-be55-4b4d-a997-71ea3b0eff9a">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ca279cae-6075-4cbf-a4f1-5f8b5df437c0">
   <img width="100%" height="100%" alt="verho_banner" src="https://github.com/user-attachments/assets/3a6c4d62-edfc-40f7-b2f0-12bc582d1462">
 </picture>
 
