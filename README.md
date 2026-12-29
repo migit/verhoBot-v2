@@ -32,7 +32,7 @@ So I built a little robot that rides your existing curtain rail, closes it when
 you need dark and opens it when it's time to wake up. No rope, no pulley, no
 cloud, no subscription.
 
-V1 got ** over 120 stars, an OSHWA certification (FI000004)** and weeks of runtime on a
+V1 got **72 stars, an OSHWA certification (FI000004)** and weeks of runtime on a
 300 mAh cell, and a lot of you built it, forked it and told me what broke. The comments on
 the V1 build video are the foundation of V2: stepper ideas, antenna warnings,
 docking, even a steam locomotive. [Here's what you asked and what V2 does about it](#you-asked-v2-answers).
@@ -75,13 +75,10 @@ flowchart LR
 
 ## Architecture
 
-![System architecture](docs/architecture.jpg)
-
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=(docs/system-architechure-d.jpeg)>
-  <source media="(prefers-color-scheme: light)" srcset=(docs/system-architechure-l.jpeg)>
-  <img width="100%" height="100%" alt="verho_banner" src="https://github.com/user-attachments/assets/3a6c4d62-edfc-40f7-b2f0-12bc582d1462">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/system-architecture-d.jpeg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/system-architecture-l.jpeg">
+  <img width="100%" alt="VerhoBot V2 system architecture" src="docs/system-architecture-l.jpeg">
 </picture>
 
 ## Hardware
