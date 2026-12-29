@@ -184,7 +184,7 @@ Share your build in [Discussions](https://github.com/migit/verhoBot-v2/discussio
 
 Hardware: CERN-OHL-W v2 · Software: MIT · Docs and media: CC BY 4.0
 
-Thanks to [PCBWay](https://www.pcbway.com/) for sponsoring PCB fabrication and assembly, and to everyone who starred, forked and tested V1.
+Thanks to [PCBWay](https://www.pcbway.com/) for sponsoring PCB fabrication and assembly [`(hardware)`](hardware/) , and to everyone who starred, forked and tested V1.
 
 <div align="center">
 
