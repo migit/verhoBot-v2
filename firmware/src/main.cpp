@@ -1,6 +1,6 @@
 // =============================================================================
 //  VerhoBot V2 firmware  -  ESP32-C3 SuperMini curtain robot
-//  https://github.com/migit/verhoBot-v2
+//  https://github.com/migit/verhoBot
 //
 //  Features
 //   - Encoder position control (quadrature, GPIO6/7) with auto-calibration, stall
@@ -83,6 +83,8 @@ bool    encSeen = false;
 String   deviceKey;   // per-device password: setup Wi-Fi, web login, OTA
 
 // ---- Encoder (x4 quadrature decoder) --------------------------------------------------
+#include "led.h"
+
 static volatile int32_t g_enc  = 0;
 static volatile uint8_t g_prev = 0;
 static const int8_t QDEC[16] = {0, 1, -1, 0, -1, 0, 0, 1, 1, 0, 0, -1, 0, -1, 1, 0};
@@ -702,6 +704,7 @@ static void setupRoutes() {
 #endif
   digitalWrite(AIN1, HIGH); digitalWrite(AIN2, LOW); digitalWrite(STBY, LOW);
   gpio_hold_en((gpio_num_t)STBY);          // keep the driver in standby while the chip sleeps
+  ledOffForSleep();
   gpio_deep_sleep_hold_en();
   Serial.printf("sleep %us\n", (unsigned)sleepSec);
   Serial.flush();
@@ -746,6 +749,7 @@ static void runScheduledWake() {
 void setup() {
   gpio_deep_sleep_hold_dis();
   gpio_hold_dis((gpio_num_t)STBY);
+  gpio_hold_dis((gpio_num_t)8);              // status LED
   pinMode(STBY, OUTPUT); digitalWrite(STBY, LOW);
   pinMode(AIN1, OUTPUT); digitalWrite(AIN1, HIGH);
   pinMode(AIN2, OUTPUT); digitalWrite(AIN2, LOW);
@@ -776,6 +780,8 @@ void setup() {
   bool buttonWake = (cause == ESP_SLEEP_WAKEUP_GPIO);
   wakeName = timerWake ? "timer" : (buttonWake ? "button" : "power-on");
   Serial.printf("\nVerhoBot V2 %s | wake=%s | vbat=%.2fV | pos=%d/%d (%s)\n", FW_VERSION, wakeName, vbat, S.pos, S.total, S.encMode ? "encoder" : "time");
+
+  ledStart();
 
   if (timerWake) { runScheduledWake(); sleepNow(); }
 
