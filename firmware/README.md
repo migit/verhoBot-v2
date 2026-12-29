@@ -77,3 +77,25 @@ Compiles with pioarduino 61.04.00 (Arduino-ESP32 core 4.0.0). Not yet tested on 
 
 The merged image for the web flasher (address `0x0`) is `.pio/build/verhobot_v2/firmware.factory.bin`.
 Flashing it with a full erase resets settings and creates a new device key.
+
+## Status LED
+
+The onboard blue LED (GPIO8, active low) shows what the robot is doing.
+
+| State | Light |
+|---|---|
+| Wake by button or power-on | Three quick swells |
+| Ready | Slow breathing |
+| Motor moving | Fast pulse |
+| Connecting to Wi-Fi | Quicker breathing |
+| Setup hotspot | Double blink |
+| Charging | Very slow swell |
+| Updating over the air | Rapid flicker |
+| Error | Burst of three blinks |
+| Low battery | One short blink every 3 s |
+| Asleep | Off |
+
+- If several states apply, only one pattern shows. Updating and moving take priority.
+- Scheduled wake-ups stay dark unless the curtain moves.
+- To dim the LED, lower `LED_MAX` in `include/led.h`.
+- The red power LED is not controlled by firmware and may stay lit during sleep. Include it when you measure sleep current.
