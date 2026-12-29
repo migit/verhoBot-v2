@@ -19,7 +19,7 @@
 
 </div>
 
-> **Status:** the rev 0.3 PCB is manufactured. The firmware has not yet been compiled against the real core or tested on hardware.
+> **Status:** the rev 0.3 PCB is manufactured. The firmware compiles but has not yet been tested on hardware.
 
 > ⚠️ **Rev 0.3 has no reverse-battery protection** (Q1 source and drain are swapped). Check battery polarity with a multimeter before plugging it in.
 
@@ -102,10 +102,11 @@ Gerbers and BOM are in [`hardware/`](hardware/).
    cd firmware
    pio run -e verhobot_v2 -t upload
    ```
-3. Join the `VerhoBot-XXXX` Wi-Fi network and enter your own Wi-Fi details.
-4. Open `http://verhobot.local` and calibrate.
+3. Open the serial monitor (`pio device monitor`) and note the device key on the `login:` line.
+4. Join the `VerhoBot-XXXX` network with that key and enter your Wi-Fi details.
+5. Open `http://verhobot.local`, log in as `admin` with the key and calibrate.
 
-**Security:** the setup network is open and the API has no login. Use it only on networks you trust, and change the OTA password in `include/pins.h` and `platformio.ini`.
+**Security:** each robot creates its own key for the setup network, web login and OTA updates. Traffic is plain HTTP, so keep the robot on a trusted network.
 
 ## Pin map
 
@@ -137,8 +138,12 @@ Native integration is **planned**: MQTT discovery first, with ESPHome being expl
 rest_command:
   verhobot_open:
     url: "http://verhobot.local/api/open"
+    username: admin
+    password: !secret verhobot_key
   verhobot_close:
     url: "http://verhobot.local/api/close"
+    username: admin
+    password: !secret verhobot_key
 ```
 
 The robot is unreachable during deep sleep, so use its built-in schedule for daily opening and closing.
@@ -163,7 +168,8 @@ These came from comments on the V1 build video.
 ## Roadmap
 
 - [x] Rev 0.3 PCB manufactured
-- [ ] First firmware build and hardware test
+- [x] Firmware compiles
+- [ ] Hardware test
 - [ ] Web flasher with a tested firmware image
 - [ ] Rev 0.4: reverse-polarity fix
 - [ ] Case files and build guide
@@ -184,7 +190,7 @@ Share your build in [Discussions](https://github.com/migit/verhoBot-v2/discussio
 
 Hardware: CERN-OHL-W v2 · Software: MIT · Docs and media: CC BY 4.0
 
-Thanks to [PCBWay](https://www.pcbway.com/) for sponsoring PCB fabrication and assembly [`(hardware)`](hardware/) , and to everyone who starred, forked and tested V1.
+Thanks to [PCBWay](https://www.pcbway.com/) for sponsoring PCB fabrication and assembly, and to everyone who starred, forked and tested V1.
 
 <div align="center">
 
