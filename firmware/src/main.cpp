@@ -1,6 +1,6 @@
 // =============================================================================
 //  VerhoBot V2 firmware  -  ESP32-C3 SuperMini curtain robot
-//  https://github.com/migit/verhoBot
+//  https://github.com/migit/verhoBot-v2
 //
 //  Features
 //   - Encoder position control (quadrature, GPIO6/7) with auto-calibration, stall
